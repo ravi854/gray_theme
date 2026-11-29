@@ -1,0 +1,362 @@
+/* =========================================
+   1. DESIGN TOKENS & VARIABLES (SCOPED TO SAGE GRAY)
+   ========================================= */
+html[data-theme="sage_gray"],
+body[data-theme="sage_gray"],
+[data-theme="sage_gray"] {
+  --primary: #3b5954;
+  --primary-color: #3b5954;
+  --btn-primary: #3b5954;
+
+  /* Background & Surface Palette */
+  --bg-color: #c9d4d1;
+  --fg-color: #e2ece9;
+  --card-bg: #e2ece9;
+  --navbar-bg: #d8e1df;
+  --sidebar-bg: #c1ccc9;
+  --subtle-fg: #c1ccc9;
+  --surface-gray-1: #c1ccc9;
+  --surface-gray-2: #d8e1df;
+  --surface-menu-bar: #c1ccc9;
+  --control-bg: #f7fbfa;
+  --control-bg-on-gray: #ffffff;
+
+  /* Active & Hover States */
+  --sidebar-select-color: #ffffff;
+  --bg-light-gray: #e6eeec;
+
+  /* Borders & Corners */
+  --border-color: #b0c0bc;
+  --dark-border-color: #93a3a0;
+  --border-radius: 10px;
+  --border-radius-sm: 6px;
+  --border-radius-lg: 12px;
+
+  /* Typography */
+  --text-color: #1c2422;
+  --text-muted: #5a6865;
+  --heading-color: #161d1b;
+  --font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* =========================================
+   2. BASE & NAVBAR
+   ========================================= */
+[data-theme="sage_gray"] body,
+body[data-theme="sage_gray"] {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color);
+  font-family: var(--font-stack);
+}
+
+[data-theme="sage_gray"] .navbar,
+[data-theme="sage_gray"] header.navbar {
+  background-color: var(--navbar-bg) !important;
+  border-bottom: 1px solid #aab8b5 !important;
+  box-shadow: none !important;
+}
+
+[data-theme="sage_gray"] .btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+  border-radius: var(--border-radius-sm) !important;
+  font-weight: 500;
+}
+
+[data-theme="sage_gray"] .btn-primary:hover {
+  background-color: #2d4541 !important;
+}
+
+/* =========================================
+   3. LEFT SIDEBAR + CRISP DIVIDER + WHITE PILL
+   ========================================= */
+[data-theme="sage_gray"] .body-sidebar-container,
+[data-theme="sage_gray"] .body-sidebar,
+[data-theme="sage_gray"] .workspace-sidebar,
+[data-theme="sage_gray"] .app-sidebar,
+[data-theme="sage_gray"] .desk-sidebar,
+[data-theme="sage_gray"] .layout-side-section {
+  --bg-color: #c1ccc9 !important;
+  --fg-color: #c1ccc9 !important;
+  --subtle-fg: #c1ccc9 !important;
+  --surface-gray-1: #c1ccc9 !important;
+  --sidebar-bg: #c1ccc9 !important;
+  background-color: #c1ccc9 !important;
+}
+
+[data-theme="sage_gray"] .body-sidebar-container,
+[data-theme="sage_gray"] .workspace-sidebar,
+[data-theme="sage_gray"] .desk-sidebar {
+  border-right: 1px solid #9eadaa !important;
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+[data-theme="sage_gray"] .body-sidebar-container > div,
+[data-theme="sage_gray"] .body-sidebar > div,
+[data-theme="sage_gray"] .workspace-sidebar > div,
+[data-theme="sage_gray"] .app-sidebar > div {
+  background-color: transparent !important;
+}
+
+/* Active Sidebar Item -> Solid White Pill */
+[data-theme="sage_gray"] .body-sidebar .standard-sidebar-item.selected,
+[data-theme="sage_gray"] .body-sidebar .standard-sidebar-item.active,
+[data-theme="sage_gray"] .workspace-sidebar .standard-sidebar-item.selected,
+[data-theme="sage_gray"] .workspace-sidebar .standard-sidebar-item.active,
+[data-theme="sage_gray"] .desk-sidebar .standard-sidebar-item.selected,
+[data-theme="sage_gray"] .desk-sidebar .standard-sidebar-item.active,
+[data-theme="sage_gray"] aside a.active,
+[data-theme="sage_gray"] [class*="sidebar"] .selected,
+[data-theme="sage_gray"] [class*="sidebar"] .active,
+[data-theme="sage_gray"] [class*="sidebar"] [aria-current="page"] {
+  background-color: #ffffff !important;
+  color: #161d1b !important;
+  border: 1px solid #b4c1be !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="sage_gray"] .body-sidebar .standard-sidebar-item:hover:not(.selected):not(.active),
+[data-theme="sage_gray"] .workspace-sidebar .standard-sidebar-item:hover:not(.selected):not(.active),
+[data-theme="sage_gray"] .desk-sidebar .standard-sidebar-item:hover:not(.selected):not(.active),
+[data-theme="sage_gray"] aside a:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+  border-radius: 8px !important;
+}
+
+/* =========================================
+   4. EYE-COOL FORM VIEW, LIST VIEW & CARDS
+   ========================================= */
+[data-theme="sage_gray"] .layout-main-section,
+[data-theme="sage_gray"] .frappe-list,
+[data-theme="sage_gray"] .form-layout .form-page,
+[data-theme="sage_gray"] .form-section,
+[data-theme="sage_gray"] .widget,
+[data-theme="sage_gray"] .number-widget-box,
+[data-theme="sage_gray"] .links-widget-box,
+[data-theme="sage_gray"] .chart-widget,
+[data-theme="sage_gray"] .frappe-card,
+[data-theme="sage_gray"] .web-form-container,
+[data-theme="sage_gray"] .login-content,
+[data-theme="sage_gray"] .page-card {
+  background-color: #e2ece9 !important;
+  border: 1px solid #b0c0bc !important;
+  border-radius: 10px !important;
+}
+
+[data-theme="sage_gray"] .form-section:not(:last-child) {
+  border-bottom: 1px solid #c3d1cd !important;
+  border-radius: 0 !important;
+}
+
+[data-theme="sage_gray"] .form-control,
+[data-theme="sage_gray"] input.input-with-feedback,
+[data-theme="sage_gray"] select.form-control,
+[data-theme="sage_gray"] textarea.form-control {
+  background-color: #f7fbfa !important;
+  border: 1px solid #adc0bb !important;
+  border-radius: 6px !important;
+  color: #161d1b !important;
+}
+
+[data-theme="sage_gray"] .form-control:focus,
+[data-theme="sage_gray"] input.input-with-feedback:focus {
+  background-color: #ffffff !important;
+  border-color: #3b5954 !important;
+  box-shadow: 0 0 0 2px rgba(59, 89, 84, 0.16) !important;
+}
+
+[data-theme="sage_gray"] .control-value,
+[data-theme="sage_gray"] .like-disabled-input,
+[data-theme="sage_gray"] .form-control[disabled],
+[data-theme="sage_gray"] .form-control[readonly] {
+  background-color: #d2dfdb !important;
+  border: 1px solid #b5c5c0 !important;
+  color: #1e2926 !important;
+  border-radius: 6px !important;
+}
+
+[data-theme="sage_gray"] .frappe-control .form-grid {
+  background-color: #eaf2ef !important;
+  border: 1px solid #adc0bb !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+[data-theme="sage_gray"] .form-grid .grid-heading-row {
+  background-color: #cad8d4 !important;
+  border-bottom: 1px solid #adc0bb !important;
+  color: #161d1b !important;
+  font-weight: 600;
+}
+
+[data-theme="sage_gray"] .form-grid .grid-row {
+  background-color: #f2f7f5 !important;
+  border-bottom: 1px solid #d5e1de !important;
+}
+
+[data-theme="sage_gray"] .form-grid .grid-row:hover {
+  background-color: #f9fcfb !important;
+}
+
+[data-theme="sage_gray"] .grid-footer .btn-xs,
+[data-theme="sage_gray"] .btn-secondary,
+[data-theme="sage_gray"] .btn-default {
+  background-color: #d2dfdb !important;
+  border: 1px solid #aebfba !important;
+  color: #161d1b !important;
+  border-radius: 6px !important;
+}
+
+[data-theme="sage_gray"] .grid-footer .btn-xs:hover,
+[data-theme="sage_gray"] .btn-secondary:hover,
+[data-theme="sage_gray"] .btn-default:hover {
+  background-color: #c3d3ce !important;
+}
+
+[data-theme="sage_gray"] .list-row-head {
+  background-color: #cad8d4 !important;
+  border-bottom: 1px solid #adc0bb !important;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+}
+
+[data-theme="sage_gray"] .list-row {
+  background-color: #e6efec !important;
+  border-bottom: 1px solid #cedbd7 !important;
+}
+
+[data-theme="sage_gray"] .list-row:hover {
+  background-color: #f3f8f6 !important;
+}
+
+[data-theme="sage_gray"] .form-sidebar,
+[data-theme="sage_gray"] .list-sidebar,
+[data-theme="sage_gray"] .layout-side-section:last-child:not(:first-child) {
+  background-color: transparent !important;
+  border-left: 1px solid #9eadaa !important;
+  padding-left: 14px !important;
+}
+
+/* =========================================
+   5. SPLIT VIEW + DRAGGABLE RESIZER (.stt-*)
+   ========================================= */
+body.stt-split-active .page-container:not([style*="display: none"]) .layout-main {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  height: calc(100vh - 115px) !important;
+  overflow: hidden !important;
+}
+
+body.stt-split-active .page-container:not([style*="display: none"]) .layout-main > .layout-side-section {
+  display: none !important;
+}
+
+body.stt-split-active .layout-main-section-wrapper {
+  height: 100% !important;
+  overflow-y: auto !important;
+  padding-right: 0 !important;
+}
+
+.stt-split-resizer {
+  flex: 0 0 10px;
+  cursor: col-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  transition: background-color 0.15s ease;
+  user-select: none;
+}
+
+.stt-split-resizer:hover,
+.stt-split-resizer.stt-dragging {
+  background-color: rgba(59, 89, 84, 0.15);
+  border-radius: 4px;
+}
+
+.stt-split-grip {
+  width: 3px;
+  height: 36px;
+  background-color: #9eadaa;
+  border-radius: 3px;
+}
+
+.stt-split-right-pane {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #e2ece9 !important;
+  border: 1px solid #b0c0bc !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  height: 100% !important;
+}
+
+.stt-split-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background-color: #cad8d4 !important;
+  border-bottom: 1px solid #adc0bb !important;
+  color: #161d1b;
+}
+
+#stt-split-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: #e2ece9;
+}
+
+.list-row-container.stt-split-selected-row .list-row {
+  background-color: #ffffff !important;
+  border-left: 3px solid #3b5954 !important;
+  font-weight: 600;
+}
+
+/* =========================================
+   6. CLEAN IFRAME VIEW (HIDES v16 DOCK & SPLASH)
+   ========================================= */
+html.stt-in-iframe {
+--sidebar-width: 0px !important;
+}
+html.stt-in-iframe header.navbar,
+html.stt-in-iframe .navbar,
+html.stt-in-iframe .splash,
+html.stt-in-iframe #splash,
+html.stt-in-iframe .body-sidebar-container,
+html.stt-in-iframe .body-sidebar-placeholder,
+html.stt-in-iframe .dock,
+html.stt-in-iframe .sidebar-panel,
+html.stt-in-iframe .sidebar-collapse-arrow,
+html.stt-in-iframe .body-sidebar,
+html.stt-in-iframe .app-sidebar,
+html.stt-in-iframe .sidebar-rail,
+html.stt-in-iframe .desk-sidebar,
+html.stt-in-iframe .layout-side-section {
+display: none !important;
+width: 0 !important;
+min-width: 0 !important;
+}
+html.stt-in-iframe .main-section,
+html.stt-in-iframe .page-container {
+margin-left: 0 !important;
+padding-left: 0 !important;
+width: 100% !important;
+max-width: 100% !important;
+}
+html.stt-in-iframe .layout-main-section-wrapper {
+width: 100% !important;
+max-width: 100% !important;
+flex: 1 1 100% !important;
+padding: 8px !important;
+}
+html.stt-in-iframe .page-head {
+top: 0 !important;
+}

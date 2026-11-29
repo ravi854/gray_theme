@@ -34,11 +34,15 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/sage_gray_theme/css/sage_gray_theme.css"
+app_include_css = "sage_gray_theme.bundle.css"
 # app_include_js = "/assets/sage_gray_theme/js/sage_gray_theme.js"
+app_include_js = [
+    "split_view.bundle.js",
+    "theme_switcher.bundle.js",
+]
 
 # include js, css files in header of web template
-# web_include_css = "/assets/sage_gray_theme/css/sage_gray_theme.css"
+web_include_css = "sage_gray_theme.bundle.css"
 # web_include_js = "/assets/sage_gray_theme/js/sage_gray_theme.js"
 
 # include custom scss in every website theme (without file extension ".scss")
