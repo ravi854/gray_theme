@@ -247,7 +247,7 @@
   setInterval(patchUserDeskThemeSelect, 500);
 })();
 
-// 4. Mobile /desk/profile Page Island: Tap-to-Cycle Theme Row (Shadow DOM aware)
+// 4. Mobile /desk/profile Page Island & Mobile Menu: Tap-to-Cycle Theme Row (Fires before sage_teal_theme)
 (function () {
   var MOBILE_CYCLE = ['Light', 'Dark', 'Automatic', 'Sage Teal', 'Sage Gray'];
 
@@ -279,86 +279,99 @@
       root.setAttribute('data-stt-theme', 'sage-teal');
       root.setAttribute('data-theme', 'light');
       try {
-localStorage.setItem('stt_selected_desk_theme', 'Sage Teal');
-localStorage.removeItem('sgt_selected_desk_theme');
-} catch (e) {}
-} else {
-root.removeAttribute('data-sgt-theme');
-root.removeAttribute('data-stt-theme');
-var low = choice.toLowerCase();
-root.setAttribute('data-theme-mode', low);
-if (low === 'automatic') {
-var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
-} else {
-root.setAttribute('data-theme', low);
-}
-try {
-localStorage.setItem('sgt_selected_desk_theme', choice);
-localStorage.removeItem('stt_selected_desk_theme');
-} catch (e) {}
-}
-if (window.frappe && frappe.boot && frappe.boot.user) {
-frappe.boot.user.desk_theme = choice;
-}
-if (window.frappe && frappe.xcall) {
-frappe.xcall('sage_gray_theme.api.switch_theme', { theme: choice });
-}
-}
-function queryAllDeep(selector, root) {
-root = root || document;
-var results = Array.from(root.querySelectorAll(selector));
-root.querySelectorAll('*').forEach(function (el) {
-if (el.shadowRoot) {
-results = results.concat(queryAllDeep(selector, el.shadowRoot));
-}
-});
-return results;
-}
-function findMobileThemeRow() {
-var btns = queryAllDeep('button');
-for (var i = 0; i < btns.length; i++) {
-var btn = btns[i];
-var spans = Array.from(btn.querySelectorAll('span')).filter(function (s) {
-return s.children.length === 0 && s.textContent.trim().length > 0;
-});
-var labelSpan = spans.find(function (s) { return s.textContent.trim() === 'Theme'; });
-var valueSpan = spans.find(function (s) {
-return ['Light', 'Dark', 'Automatic', 'Sage Teal', 'Sage Gray'].indexOf(s.textContent.trim()) !== -1;
-});
-if (labelSpan && valueSpan) {
-return { row: btn, valueEl: valueSpan };
-}
-}
-return null;
-}
-function syncMobileProfileThemeRow() {
-var found = findMobileThemeRow();
-if (!found) return;
-var cur = getCurrentMobileTheme();
-if (found.valueEl.textContent.trim() !== cur) {
-found.valueEl.textContent = cur;
-}
-if (!found.row.dataset.sgtMobileBound) {
-found.row.dataset.sgtMobileBound = '1';
-found.row.addEventListener(
-'click',
-function (e) {
-e.preventDefault();
-e.stopPropagation();
-e.stopImmediatePropagation();
-var current = getCurrentMobileTheme();
-var idx = MOBILE_CYCLE.indexOf(current);
-var next = MOBILE_CYCLE[(idx + 1) % MOBILE_CYCLE.length];
-applyMobileThemeChoice(next);
-found.valueEl.textContent = next;
-if (window.frappe && frappe.show_alert) {
-frappe.show_alert(__('Theme Changed to {0}', [next]), 2);
-}
-},
-true
-);
-}
-}
-setInterval(syncMobileProfileThemeRow, 200);
+        localStorage.setItem('stt_selected_desk_theme', 'Sage Teal');
+        localStorage.removeItem('sgt_selected_desk_theme');
+      } catch (e) {}
+    } else {
+      root.removeAttribute('data-sgt-theme');
+      root.removeAttribute('data-stt-theme');
+      var low = choice.toLowerCase();
+      root.setAttribute('data-theme-mode', low);
+      if (low === 'automatic') {
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      } else {
+        root.setAttribute('data-theme', low);
+      }
+      try {
+        localStorage.setItem('sgt_selected_desk_theme', choice);
+        localStorage.removeItem('stt_selected_desk_theme');
+      } catch (e) {}
+    }
+
+    if (window.frappe && frappe.boot && frappe.boot.user) {
+      frappe.boot.user.desk_theme = choice;
+    }
+    if (window.frappe && frappe.xcall) {
+      frappe.xcall('sage_gray_theme.api.switch_theme', { theme: choice });
+    }
+  }
+
+  function queryAllDeep(selector, root) {
+    root = root || document;
+    var results = Array.from(root.querySelectorAll(selector));
+    root.querySelectorAll('*').forEach(function (el) {
+      if (el.shadowRoot) {
+        results = results.concat(queryAllDeep(selector, el.shadowRoot));
+      }
+    });
+    return results;
+  }
+
+  function findMobileThemeRow() {
+    var btns = queryAllDeep('button');
+    for (var i = 0; i < btns.length; i++) {
+      var btn = btns[i];
+      var spans = Array.from(btn.querySelectorAll('span')).filter(function (s) {
+        return s.children.length === 0 && s.textContent.trim().length > 0;
+      });
+      var labelSpan = spans.find(function (s) { return s.textContent.trim() === 'Theme'; });
+      var valueSpan = spans.find(function (s) {
+        return MOBILE_CYCLE.indexOf(s.textContent.trim()) !== -1;
+      });
+      if (labelSpan && valueSpan) {
+        return { row: btn, valueEl: valueSpan };
+      }
+    }
+    return null;
+  }
+
+  // Keep the displayed label in sync with the active theme
+  setInterval(function () {
+    var found = findMobileThemeRow();
+    if (!found) return;
+    var cur = getCurrentMobileTheme();
+    if (found.valueEl.textContent.trim() !== cur) {
+      found.valueEl.textContent = cur;
+    }
+  }, 200);
+
+  // Window-level capture fires BEFORE sage_teal_theme's button-level listener
+  window.addEventListener(
+    'click',
+    function (e) {
+      var path = e.composedPath ? e.composedPath() : [e.target];
+      var found = findMobileThemeRow();
+      if (!found) return;
+
+      if (path.indexOf(found.row) !== -1) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
+        var current = getCurrentMobileTheme();
+        var idx = MOBILE_CYCLE.indexOf(current);
+        var next = MOBILE_CYCLE[(idx + 1) % MOBILE_CYCLE.length];
+
+        applyMobileThemeChoice(next);
+        found.valueEl.textContent = next;
+
+        if (window.frappe && frappe.show_alert) {
+          frappe.show_alert(__('Theme Changed to {0}', [next]), 2);
+        }
+      }
+    },
+    true
+  );
 })();
+
