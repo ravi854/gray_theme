@@ -38,12 +38,13 @@ app_include_css = "sage_gray_theme.bundle.css"
 # app_include_js = "/assets/sage_gray_theme/js/sage_gray_theme.js"
 app_include_js = [
     "split_view.bundle.js",
-    "theme_switcher.bundle.js",
+    "theme_option.bundle.js",
 ]
 
 # include js, css files in header of web template
 web_include_css = "sage_gray_theme.bundle.css"
 # web_include_js = "/assets/sage_gray_theme/js/sage_gray_theme.js"
+
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "sage_gray_theme/public/scss/website"
@@ -211,6 +212,11 @@ web_include_css = "sage_gray_theme.bundle.css"
 # override_whitelisted_methods = {
 # 	"frappe.desk.doctype.event.event.get_events": "sage_gray_theme.event.get_events"
 # }
+
+
+override_whitelisted_methods = {
+    "frappe.core.doctype.user.user.switch_theme": "sage_gray_theme.overrides.switch_theme"
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,

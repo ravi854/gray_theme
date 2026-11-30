@@ -1,0 +1,244 @@
+:root,
+[data-theme="light"] {
+  --sidebar-bg: #c1ccc9 !important;
+  --subtle-fg: #c1ccc9 !important;
+  --sidebar-select-color: #ffffff !important;
+}
+
+.body-sidebar-container,
+.body-sidebar,
+.body-sidebar .body-sidebar-top,
+.body-sidebar .body-sidebar-bottom,
+.layout-side-section,
+.desk-sidebar,
+.list-sidebar,
+.form-sidebar {
+  background-color: #c1ccc9 !important;
+}
+
+.body-sidebar-container {
+  border-right: 1px solid #b4c1be !important;
+}
+
+.body-sidebar .sidebar-item-container .standard-sidebar-item.selected,
+.body-sidebar .sidebar-item-container .standard-sidebar-item.active,
+.desk-sidebar .standard-sidebar-item.selected,
+.desk-sidebar .standard-sidebar-item.active {
+  background-color: #ffffff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+  font-weight: 600 !important;
+}
+
+.body-sidebar .sidebar-item-container .standard-sidebar-item:hover:not(.selected),
+.desk-sidebar .standard-sidebar-item:hover:not(.selected) {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  border-radius: 6px !important;
+}
+
+.body-sidebar .sidebar-item-label,
+.desk-sidebar .sidebar-item-label {
+  color: #1c2422 !important;
+}
+
+.body-sidebar .sidebar-item-icon svg,
+.desk-sidebar .sidebar-item-icon svg {
+  stroke: #1c2422 !important;
+}
+  /* Background & Surface Palette (Sage-Slate & Mint-Tint) */
+  --bg-color: #c9d4d1;           /* Main workspace & page background */
+  --fg-color: #e6eeec;           /* Card & widget surface background */
+  --card-bg: #e6eeec;
+  --navbar-bg: #d8e1df;          /* Top navigation bar */
+  --sidebar-bg: #c1ccc9;         /* Left navigation sidebar */
+  --control-bg: #f4f8f7;         /* Form inputs & search bar */
+  --control-bg-on-gray: #ffffff;
+
+  /* Active & Hover States */
+  --sidebar-select-color: #ffffff;
+  --bg-light-gray: #dce5e3;
+
+  /* Borders & Corners */
+  --border-color: #b4c1be;
+  --dark-border-color: #9eadaa;
+  --border-radius: 10px;
+  --border-radius-sm: 6px;
+  --border-radius-lg: 12px;
+
+  /* Typography */
+  --text-color: #1c2422;
+  --text-muted: #5a6865;
+  --heading-color: #161d1b;
+  --font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* =========================================
+   1. SHARED DESK & PORTAL BASE STYLES
+   ========================================= */
+body {
+  background-color: var(--bg-color) !important;
+  color: var(--text-color);
+  font-family: var(--font-stack);
+}
+
+/* Top Navbar (Desk & Website) */
+.navbar,
+header.navbar {
+  background-color: var(--navbar-bg) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+}
+
+/* Primary Action Buttons */
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+  border-radius: var(--border-radius-sm) !important;
+  font-weight: 500;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #2d4541 !important;
+  border-color: #2d4541 !important;
+}
+
+/* Form Inputs */
+.form-control,
+input.input-with-feedback {
+  background-color: var(--control-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius-sm) !important;
+  color: var(--text-color) !important;
+}
+
+.form-control:focus {
+  background-color: #ffffff !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(59, 89, 84, 0.18) !important;
+}
+
+/* =========================================
+   2. INTERNAL DESK WORKSPACE & CARDS
+   ========================================= */
+.layout-side-section,
+.desk-sidebar {
+  background-color: var(--sidebar-bg) !important;
+  border-right: 1px solid var(--border-color);
+  padding-top: 8px;
+}
+
+/* White Pill Active Item in Left Sidebar */
+.desk-sidebar .standard-sidebar-item.selected,
+.desk-sidebar .standard-sidebar-item.active {
+  background-color: #ffffff !important;
+  border-radius: var(--border-radius-sm) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  font-weight: 600;
+}
+
+.desk-sidebar .standard-sidebar-item:hover:not(.selected) {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  border-radius: var(--border-radius-sm) !important;
+}
+
+/* Workspace Widgets, Number Cards & Link Cards */
+.widget,
+.number-widget-box,
+.links-widget-box,
+.chart-widget,
+.frappe-card,
+.form-section.card-section {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: none !important;
+}
+
+.widget .widget-head .widget-title,
+.links-widget-box .widget-head .widget-title {
+  color: var(--heading-color) !important;
+  font-weight: 600;
+}
+
+.widget-body .link-item {
+  color: var(--text-color) !important;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.widget-body .link-item:hover {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* =========================================
+   3. WEBSITE PORTAL & LOGIN SCREEN
+   ========================================= */
+.web-form-container,
+.login-content,
+.page-card,
+.portal-section {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: 0 4px 12px rgba(22, 29, 27, 0.05) !important;
+}
+
+.web-footer {
+  background-color: var(--sidebar-bg) !important;
+  border-top: 1px solid var(--border-color) !important;
+}
+
+/* Override Frappe v16 Surface & Sidebar Tokens */
+:root,
+html[data-theme="light"],
+body[data-theme="light"] {
+  --surface-gray-1: #c1ccc9 !important;
+  --surface-gray-2: #d8e1df !important;
+  --surface-menu-bar: #c1ccc9 !important;
+  --sidebar-bg: #c1ccc9 !important;
+  --subtle-fg: #c1ccc9 !important;
+}
+
+/* Target All v16 Left Navigation, App Dock, and Workspace Sidebars */
+aside,
+nav.sidebar,
+.app-sidebar,
+.module-sidebar,
+.workspace-sidebar,
+.body-sidebar-container,
+.body-sidebar,
+.desk-sidebar,
+.layout-side-section,
+[class*="sidebar"] {
+  background-color: #c1ccc9 !important;
+  border-color: #b4c1be !important;
+}
+
+/* Ensure Inner Scroll Wrappers Don't Paint White Over the Sidebar */
+aside > div,
+.app-sidebar > div,
+.workspace-sidebar > div,
+.body-sidebar > div {
+  background-color: transparent !important;
+}
+
+/* Active Link Pill (White Rounded Box) */
+aside a.active,
+aside .active,
+[class*="sidebar"] .active,
+[class*="sidebar"] .selected,
+[class*="sidebar"] [aria-current="page"] {
+  background-color: #ffffff !important;
+  color: #1c2422 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Hover State */
+aside a:hover:not(.active),
+[class*="sidebar"] a:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  border-radius: 6px !important;
+}
